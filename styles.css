@@ -239,37 +239,69 @@ h3 {
 
 .about-band {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(290px, 0.8fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.78fr);
+  grid-template-areas:
+    "header photo"
+    "story story";
   gap: 24px;
-  align-items: center;
+  align-items: start;
+}
+
+.about-header {
+  grid-area: header;
+}
+
+.about-header h2 {
+  max-width: 9ch;
 }
 
 .about-text {
-  max-width: 42ch;
-  font-size: 1.08rem;
+  max-width: 40ch;
+  font-size: 1rem;
+  line-height: 1.72;
 }
 
 .about-kicker {
-  margin-bottom: 14px;
+  margin-bottom: 16px;
   color: var(--ink);
   font-size: 1.1rem;
   font-weight: 500;
 }
 
-.about-text.secondary {
-  margin-top: 18px;
+.about-story-grid {
+  grid-area: story;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  padding-top: 6px;
+}
+
+.about-story-block {
+  display: grid;
+  gap: 10px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(62, 89, 108, 0.14);
+}
+
+.about-story-label {
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .secondary-photo-wrap {
+  grid-area: photo;
   border-radius: 24px;
   overflow: hidden;
   background: #eef4f7;
 }
 
 .secondary-photo {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 4 / 4.6;
   object-fit: cover;
-  object-position: center 42%;
+  object-position: center 38%;
 }
 
 .contact-row {
@@ -285,6 +317,85 @@ h3 {
 .feature-band {
   display: grid;
   gap: 20px;
+}
+
+.section-intro,
+.experience-detail,
+.experience-role {
+  margin: 0;
+}
+
+.section-intro {
+  max-width: 44ch;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.background-band {
+  gap: 28px;
+}
+
+.experience-list {
+  border-top: 1px solid rgba(62, 89, 108, 0.14);
+}
+
+.experience-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 220px) minmax(0, 1fr);
+  gap: 26px;
+  align-items: center;
+  padding: 22px 0;
+  border-bottom: 1px solid rgba(62, 89, 108, 0.14);
+}
+
+.experience-logo {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+}
+
+.experience-copy {
+  display: grid;
+  gap: 3px;
+}
+
+.company-logo {
+  width: auto;
+  max-width: 100%;
+  height: 34px;
+  opacity: 0.9;
+}
+
+.meta-logo {
+  height: 36px;
+}
+
+.coinbase-logo {
+  height: 26px;
+}
+
+.harvard-logo {
+  height: 32px;
+}
+
+.defy-logo {
+  height: 34px;
+}
+
+.experience-detail {
+  color: var(--ink);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.experience-role {
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 1.55;
+  max-width: 54ch;
 }
 
 .link-grid {
@@ -326,6 +437,22 @@ h3 {
   .about-band,
   .link-grid {
     grid-template-columns: 1fr;
+  }
+
+  .about-band {
+    grid-template-areas:
+      "header"
+      "photo"
+      "story";
+  }
+
+  .about-story-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .experience-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
   }
 
   .thesis-card {
